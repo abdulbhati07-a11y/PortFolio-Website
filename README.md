@@ -1,6 +1,8 @@
 # Muhammad Abdullah Bhatti — Immersive Portfolio
 
-An original developer desk and a complete Flat portfolio built with Next.js App Router, React, TypeScript, Three.js, GSAP, Tailwind CSS, and Framer Motion. This branch preserves the existing public assets, project screenshots, resumes, and certificates.
+An original developer desk and a complete Flat portfolio built with Next.js App Router, React, TypeScript, Three.js, GSAP, Tailwind CSS, and Framer Motion. The repository includes project screenshots, resumes, and certificates.
+
+[Live portfolio](https://www.theabdullahdevs.com/)
 
 ## Routes
 - `/` — custom tiled room with staged lighting, bounded drag navigation, a robot portfolio guide, project blueprints, and Projects, Experience, About, and Contact.
@@ -13,7 +15,9 @@ An original developer desk and a complete Flat portfolio built with Next.js App 
 Requires Node.js 20.9 or newer.
 
 ```powershell
-npm install
+git clone https://github.com/abdulbhati07-a11y/PortFolio-Website.git
+cd PortFolio-Website
+npm ci
 Copy-Item .env.example .env.local
 npm run dev
 ```
@@ -56,4 +60,24 @@ End-to-end tests use the locally installed Microsoft Edge and expect a dev serve
 ## Deployment
 Deploy to a host that supports the Next.js Node.js runtime and route handlers. Configure the server environment variables before enabling chat and contact in production. Run the checks above, create a deploy preview, verify its routes and API behavior, then switch the live domain only after the owner's explicit approval. A static export cannot run the streaming assistant or contact routes.
 
-The current live portfolio is untouched by this feature branch. See `IMPLEMENTATION_ROADMAP.md` for acceptance gates and outstanding inputs.
+See [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md) for implementation context, acceptance gates, and outstanding inputs.
+
+## Repository map
+
+```text
+src/app/                Next.js pages and server API routes
+src/components/desk/    Interactive room, robot, cat, and music speaker
+src/components/flat/    Portfolio without WebGL
+src/components/shared/  Contact form and assistant interface
+src/content/portfolio.ts Shared portfolio content
+src/lib/                Room controls, knowledge, and server helpers
+public/                 Images, screenshots, resumes, and certificates
+tests/                  Unit and browser checks
+scripts/                Asset and verification utilities
+```
+
+## Author and license
+
+Created by [Muhammad Abdullah Bhatti](https://github.com/abdulbhati07-a11y).
+
+Original source code is released under the [MIT License](LICENSE). Personal photographs, resumes, certificates, branding, and third-party assets are not granted reuse rights by that software license; obtain permission where required. Dependencies retain their own licenses.
