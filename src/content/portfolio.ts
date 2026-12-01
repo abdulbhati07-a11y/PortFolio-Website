@@ -41,6 +41,26 @@ export const journey = [
 
 export const projects: Project[] = [
   {
+    slug: 'revsentry', title: 'RevSentry', category: 'Web',
+    summary: 'A Shopify revenue intelligence dashboard and full-stack web product.',
+    challenge: 'Bring store revenue, refunds, conversion, and advertising spend together so unusual changes are easier to investigate.',
+    build: 'Built a responsive Next.js dashboard and 3D landing experience, Shopify OAuth and order reconciliation, Supabase persistence, Paddle subscriptions, and daily analysis with optional AI investigation suggestions.',
+    note: 'The public platform preview uses sample data. Connected reporting depends on configured integrations; daily analysis compares completed reporting days.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Shopify API', 'Paddle', 'Three.js'],
+    image: '/assets/screenshots/revsentry.png', live: 'https://revsentry.org/',
+    source: 'https://github.com/abdulbhati07-a11y/REVSENTRY',
+  },
+  {
+    slug: 'last-mile-lab', title: 'Last Mile Lab', category: 'Data science',
+    summary: 'Delivery-risk modeling with a capacity-limited investigation queue.',
+    challenge: 'Help an operations analyst prioritize newly approved orders when only a limited number can be investigated each day.',
+    build: 'Built a reproducible DuckDB and pandas pipeline over 99,441 Olist orders, compared logistic regression and CatBoost with chronological evaluation, and shipped an interactive historical replay. At up to 50 investigations per day, the selected model captured 364 late orders versus 222 for the prevalence baseline on the held-out period (1.64x observed lift).',
+    note: 'A historical demonstration using Brazilian marketplace data, not a validated live logistics service. Probability calibration drift is documented; scenario benefits depend on user assumptions and do not establish realized savings.',
+    stack: ['Python', 'DuckDB', 'pandas', 'scikit-learn', 'CatBoost', 'Streamlit', 'JavaScript'],
+    image: '/assets/screenshots/last-mile-lab.png', live: 'https://last-mile-lab.vercel.app/',
+    source: 'https://github.com/abdulbhati07-a11y/Last_Mile_Lab',
+  },
+  {
     slug: 'futurepath-ai', title: 'FuturePath AI', category: 'AI',
     summary: 'A guided decision exploration product.',
     challenge: 'Large decisions are hard to compare when tradeoffs stay abstract.',

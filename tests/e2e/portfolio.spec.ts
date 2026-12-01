@@ -9,7 +9,7 @@ test('Flat route contains all four destinations and working filters', async ({ p
   await page.getByRole('button', { name: 'All', exact: true }).click();
   await page.getByRole('button', { name: 'Next →' }).click();
   await expect(page.getByRole('heading', { name: 'QR Code Generator' })).toBeVisible();
-  for (const [category, count] of [['AI', 3], ['Data science', 2], ['Web', 4], ['Python', 2]] as const) {
+  for (const [category, count] of [['AI', 3], ['Data science', 3], ['Web', 5], ['Python', 2]] as const) {
     await page.getByRole('button', { name: category, exact: true }).click();
     await expect(page.locator('.flat-project')).toHaveCount(count);
   }
