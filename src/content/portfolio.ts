@@ -98,11 +98,12 @@ export const projects: Project[] = [
   },
   {
     slug: 'vision-guard', title: 'VisionGuard', category: 'Data science',
-    summary: 'A computer vision research prototype for PPE safety signals.',
-    challenge: 'A detected object does not automatically make a reliable safety decision.',
-    build: 'A YOLO-based image pipeline explores people, protective equipment, and safe, violation or uncertain states.',
-    note: 'Evaluation and deployment claims are pending evidence review. The source repository is private.',
-    stack: ['Python', 'YOLO', 'Computer vision'],
+    summary: 'Construction-site PPE detection with per-worker assessments and a live image-analysis demo.',
+    challenge: 'Connect detected safety equipment to the correct worker while distinguishing missing gear from cropped, ambiguous, or missed detections.',
+    build: 'Trained a YOLO11n baseline on the Construction-PPE dataset and built person-to-gear association with SAFE, PPE VIOLATION, and UNCERTAIN states. The Python web demo runs CPU inference on uploaded photos, displays annotated results and per-worker explanations, and exports JSON and CSV reports. Dataset audits and error analysis document leakage, label quality, and detection failures.',
+    note: 'Research prototype, not a safety certification. The recorded evaluation falls below the project\'s 90% PPE recall target. The live demo accepts images under 4 MB and up to 16 megapixels; the first request may take longer while the model loads. The source repository is private.',
+    stack: ['Python', 'Ultralytics YOLO11', 'PyTorch', 'OpenCV', 'NumPy', 'Vercel'],
+    image: '/assets/screenshots/vision-guard.png', live: 'https://vision-guard-puce.vercel.app/',
   },
   {
     slug: 'ecommerce-data', title: 'E-Commerce Data', category: 'Data science',

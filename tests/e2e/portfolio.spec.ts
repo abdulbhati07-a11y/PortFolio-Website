@@ -18,7 +18,8 @@ test('Flat route contains all four destinations and working filters', async ({ p
 test('Project case study has evidence links and back navigation', async ({ page }) => {
   await page.goto('/projects/vision-guard');
   await expect(page.getByRole('heading', { name: 'VisionGuard' })).toBeVisible();
-  await expect(page.getByText(/Evaluation and deployment claims are pending evidence review/)).toBeVisible();
+  await expect(page.getByText(/Research prototype, not a safety certification/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open live site' })).toHaveAttribute('href', 'https://vision-guard-puce.vercel.app/');
   await expect(page.getByRole('link', { name: 'View source' })).toHaveCount(0);
   await page.getByRole('link', { name: 'All projects' }).click();
   await expect(page).toHaveURL(/\/flat#projects/);
@@ -65,8 +66,9 @@ test('Room project details and local guide use verified portfolio content', asyn
   await page.getByRole('button', { name: 'Enter without sound' }).click();
   await page.locator('.room-index').getByRole('button', { name: /Projects/ }).click();
   await page.locator('.project-tile').filter({ hasText: 'VisionGuard' }).click({ timeout: 15000 });
-  await expect(page.locator('.case-readme')).toContainText('Evaluation and deployment claims are pending evidence review');
-  await expect(page.locator('.case-links a')).toHaveCount(0);
+  await expect(page.locator('.case-readme')).toContainText('Research prototype, not a safety certification');
+  await expect(page.locator('.case-links a')).toHaveCount(1);
+  await expect(page.locator('.case-links a')).toHaveAttribute('href', 'https://vision-guard-puce.vercel.app/');
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await page.locator('.room-index').getByRole('button', { name: /About/ }).click();

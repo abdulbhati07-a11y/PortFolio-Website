@@ -10,7 +10,7 @@ export function approvedKnowledge() {
     caveats: [
       'No employment experience or dates are verified for publication.',
       'The owner confirmed fifth semester at the University of Management and Technology, Lahore.',
-      'VisionGuard evaluation results are disputed in the existing portfolio and must not be stated as fact.',
+      'VisionGuard is a research prototype with a live demo. Its recorded evaluation falls below the project\'s PPE recall target; it must not be described as a validated safety system.',
       'Do not invent project metrics, capabilities, or links.',
     ],
   });
@@ -24,7 +24,7 @@ export function answerPortfolioQuestion(question: string) {
   if (/\b(university|semester|degree|education|study|student|umt)\b/.test(query)) return `${profile.name}: ${profile.education}.`;
   if (/\b(certificat|course|bootcamp|credential)\b/.test(query)) return `The verified certificates shown here are ${certificates.map((item) => item.title).join(' and ')}. Both can be viewed in the About section.`;
   if (/\b(python|qr code|water reminder)\b/.test(query)) return 'Abdullah’s Python work includes a QR Code Generator and a Drink Water Reminder. Their project pages explain what was built.';
-  if (/\b(data science|vision|e-commerce|ecommerce)\b/.test(query)) return 'The data science projects include Last Mile Lab, VisionGuard, and E-Commerce Data. Last Mile Lab has a live historical replay and public source code. VisionGuard and E-Commerce Data have private source repositories; VisionGuard evaluation claims are pending evidence review.';
+  if (/\b(data science|vision|e-commerce|ecommerce)\b/.test(query)) return 'The data science projects include Last Mile Lab, VisionGuard, and E-Commerce Data. Last Mile Lab has a live historical replay and public source code. VisionGuard has a live PPE image-analysis demo and remains a research prototype below its PPE recall target. VisionGuard and E-Commerce Data have private source repositories.';
   if (/\b(ai|artificial intelligence|futurepath|summariz)\b/.test(query)) return 'The AI project collection includes FuturePath AI, AI Text Summarizer, and Protein 3D Folding Structure. Open Projects to read the verified case studies.';
   if (/\b(web|website|frontend|front end)\b/.test(query)) return 'The web projects include RevSentry, PawFect, LÜNA WASH, Algorithm Visualizer, and Happy Birthday Interactive Web. Open Projects for screenshots, live links where available, and case studies.';
   if (/\b(project|portfolio|build|work)\b/.test(query)) return `This portfolio contains ${projects.length} projects across AI, data science, web development, and Python. You can filter them in Projects or explore every case study in Flat mode.`;
